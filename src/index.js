@@ -120,7 +120,13 @@ const PAGE = `<!doctype html>
     document.getElementById('collectionForm').addEventListener('submit', function(e){
       e.preventDefault();
       const val = id => document.getElementById(id).value.trim();
-      const msg = \\`GREENCO RECYCLING - COLLECTION REQUEST%0A%0AName: \\${encodeURIComponent(val('name'))}%0APhone: \\${encodeURIComponent(val('phone'))}%0AMaterial: \\${encodeURIComponent(val('material'))}%0AQuantity: \\${encodeURIComponent(val('quantity') || 'Not specified')}%0ALocation: \\${encodeURIComponent(val('location'))}%0ADetails: \\${encodeURIComponent(val('message') || 'None')}\\`;
+      const msg = 'GREENCO RECYCLING - COLLECTION REQUEST%0A%0A'
+        + 'Name: ' + encodeURIComponent(val('name'))
+        + '%0APhone: ' + encodeURIComponent(val('phone'))
+        + '%0AMaterial: ' + encodeURIComponent(val('material'))
+        + '%0AQuantity: ' + encodeURIComponent(val('quantity') || 'Not specified')
+        + '%0ALocation: ' + encodeURIComponent(val('location'))
+        + '%0ADetails: ' + encodeURIComponent(val('message') || 'None');
       window.open('https://wa.me/27675537252?text=' + msg, '_blank', 'noopener');
     });
   </script>
