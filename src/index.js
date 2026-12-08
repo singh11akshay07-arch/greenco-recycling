@@ -7,6 +7,16 @@ const PAGE = `<!doctype html>
   <meta name="description" content="GreenCo Recycling collects cardboard, cans and plastic bottles in Escombe, Chatsworth and surrounding areas. We come to you!">
   <meta property="og:title" content="GreenCo Recycling | Keeping Our Community Clean & Green">
   <meta property="og:description" content="We collect cardboard, cans and plastic bottles. Serving Escombe, Chatsworth and surrounding areas.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="__SITE_URL__/greenco-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GreenCo Recycling - cardboard, cans and plastic bottle collections">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GreenCo Recycling | Keeping Our Community Clean & Green">
+  <meta name="twitter:description" content="We collect cardboard, cans and plastic bottles in Escombe, Chatsworth and surrounding areas.">
+  <meta name="twitter:image" content="__SITE_URL__/greenco-preview.jpg">
   <title>GreenCo Recycling | Keeping Our Community Clean & Green</title>
   <style>
     :root{--forest:#073b28;--deep:#052d20;--green:#16834b;--lime:#8ccf25;--pale:#eff8e9;--ink:#14231b;--muted:#64736a;--white:#fff}
@@ -62,6 +72,19 @@ const PAGE = `<!doctype html>
       </div>
       <div class="hero-card"><div class="leaf-art">🌿</div><h3>A cleaner community starts with you.</h3><p>Give recyclable materials a second life and help create a greener future for everyone.</p></div>
     </div></section>
+
+    <section class="section" id="intro-video">
+      <div class="wrap" style="text-align:center">
+        <span class="eyebrow">Meet GreenCo Recycling</span>
+        <h2>Keeping our community clean & green</h2>
+        <p style="max-width:680px;margin:0 auto 24px">Watch our short animated introduction.</p>
+        <video controls playsinline preload="metadata" poster="/greenco-preview.jpg"
+          style="display:block;width:min(100%,760px);margin:0 auto;border-radius:22px;box-shadow:0 18px 50px rgba(5,45,32,.18);background:#052d20">
+          <source src="/greenco-intro.mp4" type="video/mp4">
+          Your browser does not support the video element.
+        </video>
+      </div>
+    </section>
     <div class="trust"><div class="wrap trust-row"><div><span>✓</span>Fast & Friendly Service</div><div><span>✓</span>Reliable Collection</div><div><span>✓</span>Eco-Friendly Recycling</div></div></div>
     <section id="collect"><div class="wrap"><div class="section-head"><div class="kicker">What we collect</div><h2>Give your recyclables a new purpose.</h2><p>We collect these everyday recyclable materials. Please keep items clean and ready for collection.</p></div>
       <div class="materials">
@@ -97,17 +120,21 @@ const PAGE = `<!doctype html>
     document.getElementById('collectionForm').addEventListener('submit', function(e){
       e.preventDefault();
       const val = id => document.getElementById(id).value.trim();
-      const msg = \`GREENCO RECYCLING - COLLECTION REQUEST%0A%0AName: \${encodeURIComponent(val('name'))}%0APhone: \${encodeURIComponent(val('phone'))}%0AMaterial: \${encodeURIComponent(val('material'))}%0AQuantity: \${encodeURIComponent(val('quantity') || 'Not specified')}%0ALocation: \${encodeURIComponent(val('location'))}%0ADetails: \${encodeURIComponent(val('message') || 'None')}\`;
+      const msg = \\`GREENCO RECYCLING - COLLECTION REQUEST%0A%0AName: \\${encodeURIComponent(val('name'))}%0APhone: \\${encodeURIComponent(val('phone'))}%0AMaterial: \\${encodeURIComponent(val('material'))}%0AQuantity: \\${encodeURIComponent(val('quantity') || 'Not specified')}%0ALocation: \\${encodeURIComponent(val('location'))}%0ADetails: \\${encodeURIComponent(val('message') || 'None')}\\`;
       window.open('https://wa.me/27675537252?text=' + msg, '_blank', 'noopener');
     });
   </script>
 </body>
 </html>`;
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/favicon.ico") return new Response("", { status: 204 });
-    return new Response(PAGE, {
+    if (env.ASSETS && (url.pathname === "/greenco-intro.mp4" || url.pathname === "/greenco-preview.jpg" || url.pathname === "/assets/greenco-logo.jpg")) {
+      return env.ASSETS.fetch(request);
+    }
+    const page = PAGE.replaceAll("__SITE_URL__", url.origin);
+    return new Response(page, {
       headers: {
         "content-type": "text/html; charset=UTF-8",
         "cache-control": "public, max-age=300",
