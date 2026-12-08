@@ -1,14 +1,24 @@
-# GreenCo Recycling Worker
+# GreenCo Recycling Cloudflare Worker
 
-Updated Cloudflare Worker website with the supplied original GreenCo Recycling logo embedded in the page header.
+Updated website includes:
+- The supplied original GreenCo logo.
+- Animated intro video at `/greenco-intro.mp4`, displayed in a video section on the homepage.
+- WhatsApp/social link preview image at `/greenco-preview.jpg` (1200 x 630).
+- Open Graph and Twitter metadata using the live Worker domain.
+- Static assets served by the Worker using the `ASSETS` binding.
 
-## Deploy
-- Worker entry point: `src/index.js`
-- Worker name: `greenco-recycling`
+## GitHub repository layout
+- `src/index.js`
+- `assets/greenco-logo.jpg`
+- `assets/greenco-preview.jpg`
+- `assets/greenco-intro.mp4`
+- `wrangler.toml`
+
+Cloudflare Git integration:
 - Build command: leave blank
 - Deploy command: `npx wrangler deploy`
+- Root directory: `/`
+- Branch: `main`
 
-The collection form opens WhatsApp to 067 553 7252.
-The footer credit links to https://tinyurl.com/JAS-Advertising-nd-Web-Solu.
-
-Note: The uploaded ZIP named as a JAS logo actually contained the GreenCo Recycling logo. The JAS footer text link is included, but a separate JAS logo image has not been added.
+After deployment, test `/greenco-preview.jpg` and `/greenco-intro.mp4` on the Worker domain.
+For WhatsApp preview refresh, share the full Worker URL again; preview caching can take time.
