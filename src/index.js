@@ -62,9 +62,11 @@ const PAGE = `<!doctype html>
     #greenco-intro-screen .intro-hint{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#fff;font-size:13px;text-shadow:0 2px 8px #000;pointer-events:none}
     body.intro-lock{overflow:hidden}
     @media(prefers-reduced-motion:reduce){#greenco-intro-screen{display:none!important}}
-\\n  </style>
+
+  </style>
 </head>
-<body class="intro-lock">\\n
+<body class="intro-lock">
+
   <div id="greenco-intro-screen" aria-label="GreenCo Recycling introduction">
     <video id="greenco-intro-video" autoplay muted playsinline preload="auto">
       <source src="/greenco-intro.mp4" type="video/mp4">
