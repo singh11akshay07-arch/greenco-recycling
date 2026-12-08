@@ -164,8 +164,10 @@ const PAGE = `<!doctype html>
       }
     })();
   </script>
-\\n</body>
-</html>`;\nexport default {
+
+</body>
+</html>`;
+export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/favicon.ico") return new Response("", { status: 204 });
